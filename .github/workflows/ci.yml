@@ -10,9 +10,10 @@ on:
 permissions:
   contents: read
 
+# .ruby-versionの3.3.8は、ubuntu-latest（26.04）向けのビルドがsetup-rubyにないので24.04に固定する。Rubyを上げたらubuntu-latestに戻す
 jobs:
   exercises:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: Ruby/exercises
@@ -26,7 +27,7 @@ jobs:
       - run: bundle exec rspec
 
   asagao:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: Ruby/baseball/asagao
@@ -42,7 +43,7 @@ jobs:
       - run: bin/rails zeitwerk:check
 
   progate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: Ruby/progate
