@@ -22,6 +22,6 @@
 | HTML | 保管 |
 | JavaScript | 保管 |
 
-Ruby/progateのRailsアプリは、Rails 5で書いたコードを、今のRails 8.1で起動するように直してある。動かすときは、アプリのディレクトリで`bin/setup`を実行してから`bin/rails server`を起動する。CIでは、まだ起動を確かめていない。
+Ruby/progateのRailsアプリは、Rails 5で書いたコードを、今のRails 8.1で起動するように直してある。動かすときは、アプリのディレクトリで`bin/setup`を実行してから`bin/rails server`を起動する。CIでは、15個とも起動してトップページを開けることを確かめている。
 
 保管のディレクトリには、依存のファイル（Gemfile、Gemfile.lock、package.json、yarn.lockなど）を置かない。置くと、dependabot.ymlに書いていなくても、Dependabotのアラートやセキュリティアップデートのプルリクエストが届くことがある。

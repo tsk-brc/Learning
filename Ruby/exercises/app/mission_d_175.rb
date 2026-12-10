@@ -6,7 +6,7 @@ class MissionD175
   def run
     # 12進数の値を受け取る(英字もあるのでこの時点ではto_iしない)
     hex_12 = $stdin.gets.chomp!
-    # 10進数に変換した値　
+    # 10進数に変換した値
     hex_10 = 0
     # 10進数に変換
     if hex_12 == 'A'

@@ -1,10 +1,11 @@
-require:
+plugins:
   - rubocop-packaging
   - rubocop-performance
   - rubocop-rails
 
 AllCops:
   TargetRubyVersion: 2.5
+  SuggestExtensions: false
   # RuboCop has a bunch of cops enabled by default. This setting tells RuboCop
   # to ignore them, so only the ones explicitly set in this file are enabled.
   DisabledByDefault: true
@@ -273,5 +274,5 @@ Performance/DeletePrefix:
 Performance/DeleteSuffix:
   Enabled: true
 
-LineLength:
+Layout/LineLength:
   Max: 100
