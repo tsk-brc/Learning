@@ -1,6 +1,7 @@
 name: CI
 
-# 3つのジョブはmasterのルールセットで必須チェックにしている。paths:で絞ると、対象外のPRでチェックが始まらずマージできなくなる
+# ジョブ名はmasterのルールセットの必須チェックになっているので、変えるならルールセットも直す。
+# paths:で絞ると、対象外のPRでチェックが始まらずマージできなくなる
 on:
   push:
     branches: [master]
@@ -10,7 +11,7 @@ on:
 permissions:
   contents: read
 
-# .ruby-versionの3.3.8は、ubuntu-latest（26.04）向けのビルドがsetup-rubyにないので24.04に固定する。Rubyを上げたらubuntu-latestに戻す
+# .ruby-versionの3.3.8は、ubuntu-latest向けのビルドがsetup-rubyにないので24.04に固定する。Rubyを上げたらubuntu-latestに戻す
 jobs:
   exercises:
     runs-on: ubuntu-24.04
@@ -48,7 +49,7 @@ jobs:
       run:
         working-directory: Ruby/progate
     env:
-      # 15個のアプリはほぼ同じgemを使うので、1か所に入れて共有する
+      # progateのアプリはほぼ同じgemを使うので、1か所に入れて共有する
       BUNDLE_PATH: ${{ github.workspace }}/vendor/progate-bundle
       BUNDLE_FROZEN: 'true'
     steps:
