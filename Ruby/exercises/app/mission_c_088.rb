@@ -5,7 +5,7 @@
 class MissionC088
   def run
     # アイテムの個数
-    item_num = $stdin.gets.to_i
+    _item_num = $stdin.gets.to_i
     # 各アイテムの金額(スペース区切り)
     items = $stdin.gets.split.map!(&:to_i)
     # 所持金と購入回数

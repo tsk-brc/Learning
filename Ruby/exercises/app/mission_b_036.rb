@@ -12,10 +12,6 @@ class MissionB036
     republican = []
     # 民主党の候補者を格納する配列
     democratic = []
-    # 共和党の代表者番号
-    republican_represent = 0
-    # 民主党の代表者番号
-    democratic_represent = 0
     # 投票情報
     voters_info = []
     # 候補者数ループ
