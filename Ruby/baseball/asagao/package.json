@@ -8,7 +8,7 @@
     "postcss": "^8.4.31",
     "turbolinks": "^5.2.0",
     "webpack": "^5.99.9",
-    "webpack-cli": "^6.0.1"
+    "webpack-cli": "^7.3.3"
   },
   "version": "0.1.0",
   "devDependencies": {
