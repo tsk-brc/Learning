@@ -10,6 +10,8 @@ updates:
       day: monday
       time: "12:00"
       timezone: "Asia/Tokyo"
+    # gemごとにPRを分けているので、既定の5では週1回の実行で届ききらない更新が残る
+    open-pull-requests-limit: 10
     groups:
       # グループだけだとディレクトリごとにPRが分かれる。group-byで、同じgemの更新を全ディレクトリで1つのPRにまとめる
       gems:
