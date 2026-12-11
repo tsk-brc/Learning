@@ -1,5 +1,6 @@
 .bundle
 .vscode
+.DS_Store
 /Ruby/exercises/vendor/
 /Ruby/exercises/coverage/
 
