@@ -41,6 +41,11 @@ jobs:
           working-directory: Ruby/baseball/asagao
           bundler-cache: true
       - run: bin/rails zeitwerk:check
+      # developmentではroutesを最初のリクエストまで読まない。productionで起動して、routesとアセットのエラーを見つける
+      - run: bin/rails assets:precompile
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: '1'
 
   progate:
     runs-on: ubuntu-latest
