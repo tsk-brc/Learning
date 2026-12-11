@@ -17,6 +17,9 @@ jobs:
     defaults:
       run:
         working-directory: Ruby/exercises
+    outputs:
+      line: ${{ steps.coverage.outputs.line }}
+      branch: ${{ steps.coverage.outputs.branch }}
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
@@ -25,6 +28,57 @@ jobs:
           bundler-cache: true
       - run: bundle exec rubocop
       - run: bundle exec rspec
+      # working-directoryはrunのステップにしか効かないので、ここと下のhashFilesはリポジトリのルートから書く
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: exercises-coverage
+          path: Ruby/exercises/coverage/
+      - name: Write coverage to job summary
+        id: coverage
+        if: ${{ !cancelled() && hashFiles('Ruby/exercises/coverage/.last_run.json') != '' }}
+        run: |
+          ruby -rjson -e '
+            result = JSON.parse(File.read("coverage/.last_run.json"))["result"]
+            File.write(ENV["GITHUB_OUTPUT"], "line=#{result["line"]}\nbranch=#{result["branch"]}\n", mode: "a")
+            puts "## Ruby/exercisesのカバレッジ", "", "| 種類 | カバレッジ |", "|---|---|"
+            puts "| 行 | #{result["line"]}% |", "| 分岐 | #{result["branch"]}% |", ""
+            puts "詳しいレポートは、このページのArtifactsの`exercises-coverage`からダウンロードできます。"
+          ' >> "$GITHUB_STEP_SUMMARY"
+
+  exercises-coverage-comment:
+    needs: exercises
+    # フォークからのPRではトークンが読み取り専用でコメントを書けないので、このリポジトリのブランチからのPRに限る
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request'
+      && needs.exercises.outputs.line != ''
+      && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    # exercisesジョブはPRのコードやgemを実行するので、書き込みの権限はコメントを書くだけのこのジョブに分ける
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post coverage comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          LINE: ${{ needs.exercises.outputs.line }}
+          BRANCH: ${{ needs.exercises.outputs.branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          marker='<!-- exercises-coverage -->'
+          body=$(printf '%s\n' "$marker" '## Ruby/exercisesのカバレッジ' '' '| 種類 | カバレッジ |' '|---|---|' \
+            "| 行 | ${LINE}% |" "| 分岐 | ${BRANCH}% |" '' \
+            "詳しいレポートは、[CIの実行結果](${RUN_URL})のArtifactsの\`exercises-coverage\`からダウンロードできます。")
+          # pushのたびにコメントが増えないよう、前に書いたコメントがあれば書き換える
+          id=$(gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"${marker}\"))) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${id}" -f body="$body" > /dev/null
+          else
+            gh api "repos/${REPO}/issues/${PR_NUMBER}/comments" -f body="$body" > /dev/null
+          fi
 
   asagao:
     runs-on: ubuntu-latest
