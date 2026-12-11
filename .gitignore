@@ -1,6 +1,7 @@
 .bundle
 .vscode
 /Ruby/exercises/vendor/
+/Ruby/exercises/coverage/
 
 # Ignore all logfiles and tempfiles.
 /Ruby/baseball/asagao/log/*
