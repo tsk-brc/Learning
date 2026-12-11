@@ -1,130 +1,42 @@
 version: 2
 updates:
-- package-ecosystem: bundler
-  directory: "/Ruby/exercises"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_1/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_2/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_3/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_4/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_5/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_6/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_7/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_8/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_9/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_10/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_study_11/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_dojo_1/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_dojo_2/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_dojo_3/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
-- package-ecosystem: bundler
-  directory: "/Ruby/progate/rails5_dojo_4/tweet_app"
-  target-branch: "develop"
-  schedule:
-    interval: daily
-    time: "12:00"
-    timezone: "Asia/Tokyo"
-  open-pull-requests-limit: 10
+  - package-ecosystem: bundler
+    directories:
+      - "/Ruby/baseball/asagao"
+      - "/Ruby/exercises"
+      - "/Ruby/progate/*/tweet_app"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "12:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      # グループだけだとディレクトリごとにPRが分かれる。group-byで、同じgemの更新を全ディレクトリで1つのPRにまとめる
+      gems:
+        group-by: dependency-name
+        patterns: ["*"]
+
+  # package.jsonを消すときは、このブロックも消す
+  - package-ecosystem: npm
+    directory: "/Ruby/baseball/asagao"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "12:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "12:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      # Actionsはメジャーのタグで参照しているので、更新はほぼメジャーになる。種類で分けずに1つのPRにまとめる
+      actions:
+        patterns: ["*"]
