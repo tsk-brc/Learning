@@ -21,10 +21,12 @@ Rails.application.routes.draw do
 
   resources :articles, only: %i[index show]
   resources :entries do
-    patch 'like', 'unlike', on: :member
+    patch 'like', on: :member
+    patch 'unlike', on: :member
     get 'voted', on: :collection
     resources :images, controller: 'entry_images' do
-      patch :move_higher, :move_lower, on: :member
+      patch :move_higher, on: :member
+      patch :move_lower, on: :member
     end
   end
 
